@@ -1,35 +1,33 @@
+# Hi there, I'm Abhinandan Samal 👋
 
-# Hi there, I'm Abhinandan Samal! 👋
+### AI Engineer | LLMs, RAG & Agentic AI | Data & ML Engineering
+📍 Berlin, Germany · Open to AI Engineer, ML Engineer and GenAI Engineer roles in Germany · Available immediately
 
-### 🚀 AI Engineer | Agentic AI | Generative AI | Data Engineering
-📍 Berlin, Germany 🇩🇪
+I am an **AI Engineer with 6 years of data and ML engineering experience at IBM and Tata Consultancy Services (TCS)**: streaming pipelines, production ML on AWS and Kubernetes, and banking and financial-services clients.
 
-I am an **AI and Data Engineering professional with 6+ years of IT experience across IBM and TCS**, combining a strong foundation in distributed data systems with hands-on experience in Machine Learning, Large Language Models, Generative AI, and Agentic AI.
+I hold an **M.Sc. in Data Science from IU International University of Applied Sciences, Berlin (grade 1.9)**. My thesis on low-resource machine translation became **two accepted peer-reviewed papers** (Springer, IEEE).
 
-I hold an **M.Sc. in Data Science from IU International University of Applied Sciences, Germany**, where my research focused on enhancing contextual understanding in low-resource languages using multilingual transformers.
-
-My interests lie in engineering reliable, scalable, and explainable AI applications — from multi-agent systems and enterprise RAG architectures to parameter-efficient fine-tuning of multilingual LLMs.
-
-Currently exploring and building solutions around **Agentic AI, Multi-Agent Systems, LLM Applications, RAG, and Enterprise AI Engineering.**
+I build AI systems that are reliable enough for real users: multi-agent workflows with LangGraph and MCP, RAG with evaluation, parameter-efficient fine-tuning, and the data platforms, tests and observability around them.
 
 ---
 
-## 🛠️ Technical Skills & Technology Stack
+## 🔨 Currently Building
 
-| Domain | Technologies & Frameworks |
-|---|---|
-| **Programming** | Python, SQL, JavaScript |
-| **Generative AI & LLMs** | OpenAI API, Gemini API, Claude API, NVIDIA Nemotron, Hugging Face Transformers |
-| **Agentic AI** | LangGraph, LangChain, CrewAI, Multi-Agent Systems, Agent Orchestration, Tool Calling, Function Calling |
-| **RAG & Knowledge Systems** | Retrieval-Augmented Generation (RAG), ChromaDB, Pinecone, Vector Search, Embeddings, Semantic Search |
-| **LLM Fine-Tuning** | PyTorch, PEFT, LoRA, QLoRA, Full Fine-Tuning, NLLB-200, Optuna |
-| **Machine Learning** | Scikit-learn, XGBoost, LightGBM, Classification, Regression, Ensemble Learning |
-| **Data Engineering** | Azure Databricks, Apache Kafka, KSQL, KStream, Confluent Cloud, PySpark, Hadoop, HDFS, Hive, HBase |
-| **Databases** | PostgreSQL, MySQL, SQLite, SQL/NoSQL, Redshift |
-| **Cloud & Infrastructure** | Microsoft Azure, AWS, Azure DevOps, Terraform, Docker, Kubernetes |
-| **Backend Development** | FastAPI, Flask, REST APIs, SQLAlchemy |
-| **MLOps & Development Tools** | MLflow, Git, GitHub Actions, pytest, Ruff, mypy |
-| **Data Analytics & Visualization** | Tableau, Pandas, NumPy |
+### 🛡️ Recall Radar – AI Safety Screening for EU Online Marketplaces *(in progress)*
+
+🔗 [GitHub Repository](https://github.com/abhinandansamal/recall-radar)
+
+Under the EU General Product Safety Regulation (GPSR), online marketplaces must find and remove products the EU has declared dangerous. Keyword search fails here: about 72% of EU Safety Gate alerts have no barcode, alerts and listings use different languages, and removed products come back under new names. Recall Radar matches photos, multilingual text and identifiers, explains each finding with legal citations, and a human approves every action.
+
+**Built so far:**
+- Measured a manual baseline before writing code: 10.2 minutes per listing, 80% of dangerous products found.
+- Azure Databricks medallion pipeline (Unity Catalog, Delta, Spark) over every Safety Gate alert since 2005 in English and German (~47,600 per language), with quality checks, quarantine and SCD2 history.
+- Tested exporter loading the gold tables into PostgreSQL + pgvector with an atomic swap.
+- Terraform infrastructure, GitHub OIDC (no stored cloud secrets) and CI with 195 tests at 98% coverage.
+
+**In progress:** text and image embeddings, hybrid search evaluated with RAGAS on gold test sets, a LangGraph multi-agent workflow with MCP tools and human-in-the-loop approval, and a bilingual review UI. Targets: ≥90% catch rate and ≤2 minutes of analyst time per check, for under €30/month.
+
+**Tech:** Python, Azure Databricks, Unity Catalog, Delta Lake, PySpark, PostgreSQL, pgvector, Terraform, GitHub Actions, pytest.
 
 ---
 
@@ -39,191 +37,148 @@ Currently exploring and building solutions around **Agentic AI, Multi-Agent Syst
 
 🔗 [GitHub Repository](https://github.com/abhinandansamal/supplier-risk) | 🎬 [Project Demo](https://youtu.be/zaI_SsUVR88)
 
-An explainable multi-agent AI application developed during **Open Agent Hackathon 2026**, organized by GenAI.Works.
-
-The system helps enterprise procurement teams investigate supplier risks through collaborative AI agents, enterprise data integration, evidence-grounded reasoning, and human-in-the-loop decision-making.
+Built for **Open Agent Hackathon 2026** (GenAI.Works), track "The Agent That Can Explain Why". Procurement teams ask in plain language, for example *"Why is supplier S0003 risky?"*, and get an evidence-backed answer they can verify.
 
 **Key Highlights:**
-- Designed a multi-agent architecture using LangGraph for planning, research, evaluation, recommendations, and report generation.
-- Integrated NVIDIA Nemotron models through Meterless Nightshift.
-- Connected enterprise data sources using Zetaris Data Harness.
-- Implemented deterministic Python-based supplier risk scoring.
-- Developed evidence-grounded AI responses with independent Python-based numerical verification.
-- Implemented RBAC, prompt-injection handling, and human-in-the-loop approval workflows.
-- Built a FastAPI backend with real-time agent execution monitoring using Server-Sent Events.
+- Orchestrated 9 LangGraph steps (guard, planner, research agents, evaluator, recommender, writer, verifier, escalation) on NVIDIA Nemotron models via Meterless Nightshift.
+- Kept the LLM away from the numbers: Python computes the 5-component risk score, and a Python verifier rejects any figure in the report that the evidence does not support.
+- Connected a synthetic ERP (PostgreSQL), SEC EDGAR and Eurostat through the Zetaris Data Harness, with role-specific read-only views.
+- Secured it for enterprise use: JWT login, three roles, constant SQL, prompt-injection detection and a strict Content Security Policy; every feature was red-teamed.
+- Load-tested with Locust up to 3,000 simulated users (~800 requests/s on one worker).
+- Human-in-the-loop: agents only propose mitigation actions; users approve or reject, and every decision is recorded.
 
-**Tech:** Python, LangGraph, NVIDIA Nemotron, Zetaris Data Harness, FastAPI, SQLite, Docker, JavaScript, Claude Code.
+**Tech:** Python, LangGraph, NVIDIA Nemotron, Zetaris Data Harness, FastAPI, Server-Sent Events, SQLite, SQLAlchemy, pytest, Locust, Docker, Claude Code.
 
 🏅 Earned the **Zetaris × SpaceXSI AI Data Harness Solution Developer** verified credential.
 
 ---
 
-### 🌍 2. Odia–German Bidirectional Neural Machine Translation
+### 🌍 2. Odia–German Bidirectional Neural Machine Translation (M.Sc. research)
 
 🔗 [GitHub Repository](https://github.com/abhinandansamal/odia-german-bidirectional-neural-machine-translation)
 
-My Master's research project focused on enabling digital documentation of the low-resource Odia language through efficient bidirectional Odia–German Neural Machine Translation.
+My Master's research on making the low-resource Odia language digitally accessible through efficient Odia ↔ German translation, extended into **two peer-reviewed conference papers** with Prof. Tianxiang Lu.
 
-Extended my Master's thesis into **two peer-reviewed conference papers**, accepted at **AI4CHIEF 2026** and **ICICoS 2026**, in collaboration with Prof. Tianxiang Lu.
+**Key Highlights:**
+- Built a parallel corpus from 298 authentic Odia newspaper articles (Dharitri, Sambad): 3,676 unique Odia–German sentence pairs.
+- Fine-tuned NLLB-200 Distilled 600M with QLoRA, training only **10.11%** of parameters and cutting checkpoint storage by **87.43%** compared with full fine-tuning.
+- Ran a QLoRA ablation (learning rate, LoRA rank, dropout) with Bayesian optimisation (Optuna/TPE), reaching a reproducible configuration at **2.8%** training variance.
+- Built a four-metric evaluation framework (BLEU, chrF++, TER, COMET) with paired bootstrap significance testing (10,000 resamples).
+- Benchmarked against GPT-5, Gemini 2.5 Pro and Claude Sonnet 4.5 (zero-shot): the fine-tuned model scored higher on BLEU and chrF++ for **German → Odia**.
 
-**Research Contributions & Key Highlights:**
+**Translation results (BLEU):**
 
-- Developed a bidirectional Odia–German Neural Machine Translation system using Facebook's NLLB-200 Distilled 600M multilingual Transformer.
-- Investigated Parameter-Efficient Fine-Tuning (PEFT/QLoRA) against conventional Full Fine-Tuning (FFT), demonstrating improved translation quality with significantly fewer trainable parameters.
-- Built a parallel corpus using 298 authentic Odia newspaper articles from Dharitri and Sambad, comprising 3,676 unique parallel sentence pairs.
-- Conducted systematic QLoRA ablation experiments across learning rate, LoRA rank, and dropout using Bayesian Hyperparameter Optimization (Optuna/TPE).
-- Enhanced the experimental methodology with COMET-based semantic evaluation, paired bootstrap significance testing (10,000 resampling iterations), and a reproducible four-metric evaluation framework (BLEU, chrF++, TER, COMET).
-- Benchmarked the fine-tuned multilingual NLLB model against GPT-5, Gemini 2.5 Pro, and Claude Sonnet 4.5 under zero-shot prompting, demonstrating superior lexical translation quality for low-resource German → Odia translation.
-- Reduced trainable parameters to **10.11%** and model checkpoint storage requirements by **87.43%** compared with Full Fine-Tuning, while achieving only **2.8% training variance** across experimental runs.
+| Direction | Zero-shot baseline | QLoRA fine-tuned | Gain |
+|---|---:|---:|---:|
+| Odia → German | 22.04 | 29.69 | +35% |
+| German → Odia | 9.35 | 17.30 | +85% |
 
-**Translation Results (BLEU):**
+**Publications:**
+- 📄 *Enabling Digital Documentation of Odia, a Low-Resource Indo-Aryan Language, through Efficient Bidirectional Odia–German Machine Translation*: accepted at **AI4CHIEF 2026** (Springer), forthcoming.
+- 📄 *Parameter-Efficient Adaptation for Low-Resource Machine Translation: An Ablation Study and Benchmark Against Large Language Models*: accepted at **ICICoS 2026** (IEEE), forthcoming.
 
-| Translation Direction | Baseline | LoRA |
-|---|---:|---:|
-| Odia → German | 22.04 | 29.69 |
-| German → Odia | 9.35 | 17.30 |
-
-**Research Publications:**
-
-📄 **AI4CHIEF 2026 – AI for Language Preservation**
-
-*Enabling Digital Documentation of Odia through Efficient Bidirectional Odia–German Machine Translation.*
-
-📄 **ICICoS 2026**
-
-*Parameter-Efficient Adaptation for Low-Resource Machine Translation: An Ablation Study and Benchmark Against Large Language Models.*
-
-**Tech:** Python, PyTorch, Hugging Face Transformers, NLLB-200, PEFT, QLoRA, Optuna, Bayesian Optimization, COMET, BLEU, chrF++, TER, Statistical Significance Testing.
+**Tech:** Python, PyTorch, Hugging Face Transformers, NLLB-200, PEFT, QLoRA, Optuna, COMET, BLEU, chrF++, TER.
 
 ---
-
 
 ### 🌐 3. Multi-Agent Supply Chain Resilience System – Sentinell.ai
 
 🔗 [GitHub Repository](https://github.com/abhinandansamal/Multi-Agent-Supply-Chain-Resilience-System)
 
-An autonomous multi-agent AI system designed to improve supply chain resilience by detecting global disruptions, analysing their impact on internal inventory, and coordinating potential recovery strategies.
-
-The system explores how collaborative AI agents can automate the supply chain OODA loop (Observe, Orient, Decide, Act), helping procurement teams respond to disruptions more efficiently.
+Autonomous multi-agent system that detects global disruptions, checks their impact on inventory and reorders from backup suppliers, automating the supply-chain OODA loop (Observe, Orient, Decide, Act).
 
 **Key Highlights:**
+- Architected three cooperating agents with Google ADK on Vertex AI (Gemini 2.5 Flash-Lite): a ReAct Watchtower, a Supervisor running political and weather risk analysis in parallel, and a Procurement agent.
+- Integrated MCP for controlled inventory access, an OpenAPI currency tool, and Agent-to-Agent (A2A) negotiation with an external supplier agent.
+- Added context compaction to keep token spend low, long-term supplier-reliability memory, and a human approval gate for orders above $5,000.
+- Validated behaviour with a pytest suite of risk scenarios; traced agents with OpenTelemetry; deployed to Google Cloud Run with Docker, Terraform and GitHub Actions.
 
-- Designed a microservices-based multi-agent architecture using Google Agent Development Kit (ADK) and Google Vertex AI.
-- Implemented a Supervisor Agent coordinating specialized Watchtower and Procurement agents.
-- Developed iterative ReAct-based investigation workflows for monitoring and analysing supply chain disruptions.
-- Integrated the Model Context Protocol (MCP) for controlled access to internal inventory data.
-- Implemented Agent-to-Agent (A2A) communication for interaction and negotiation with external supplier agents.
-- Incorporated long-term supplier reliability memory to support future procurement decisions.
-- Designed human-in-the-loop approval gates for high-value transactions exceeding predefined financial thresholds.
-- Integrated OpenTelemetry for agent execution observability and Terraform-based infrastructure provisioning.
-- Developed a cloud-oriented deployment architecture using Google Cloud Run and GitHub Actions CI/CD.
-
-**Tech:** Python, Google ADK, Google Vertex AI, Gemini 2.5 Flash-Lite, FastAPI, Next.js, TypeScript, Tailwind CSS, CopilotKit, MCP, A2A Protocol, SQLite, Docker, Terraform, Google Cloud Run, OpenTelemetry.
+**Tech:** Python, Google ADK, Vertex AI, Gemini 2.5 Flash-Lite, MCP, A2A, FastAPI, Next.js, CopilotKit, SQLite, OpenTelemetry, Docker, Terraform, Cloud Run.
 
 ---
 
-### 🏙️ 4. Montgomery City Planner – AI-Powered Geospatial Urban Intelligence
+### 🏙️ 4. Montgomery City Planner – AI Urban Analyst for City Planning
 
 🔗 [GitHub Repository](https://github.com/abhinandansamal/montgomery-city-planner)
 
-An AI-powered geospatial intelligence platform designed for urban planning and municipal decision-making in Montgomery, Alabama.
-
-The application combines Agentic AI, geospatial analytics, Retrieval-Augmented Generation (RAG), and real-time web intelligence to help city planners explore urban development opportunities, identify potential business gaps, and analyse zoning policies through natural-language interactions.
+Geospatial AI assistant that answers city planners' questions in natural language and shows the results on an interactive map.
 
 **Key Highlights:**
+- Orchestrated a LangGraph agent across 8 async tools, with model failover from Llama-3.3-70B (Groq) to GPT-4o and Claude 3 Haiku.
+- Queried Montgomery's ArcGIS Open Data REST API for parcels, valuations, vacancy and zoning.
+- Grounded zoning-policy answers in the city's ordinance and comprehensive plan via ChromaDB and Sentence Transformers, with source and page citations.
+- Flagged "ghost businesses" (registered on city records but with no web presence) using Bright Data search, cached in SQLite.
+- Exposed all tools through an MCP server (FastMCP); walkability, 311 and school-buffer analyses use simulated datasets.
 
-- Developed stateful AI agent workflows using LangGraph with sequential LLM fallback across Groq (Llama 3), OpenAI (GPT-4o), and Anthropic (Claude 3.5 Sonnet).
-- Integrated Montgomery's ArcGIS Open Data REST API for geospatial analysis of property parcels, valuations, and zoning information.
-- Implemented a Ghost Business Detection workflow to identify registered businesses with limited or missing online presence.
-- Developed retail gap and market demand analysis to identify potential commercial opportunities and underserved neighbourhoods.
-- Built a policy intelligence RAG pipeline using ChromaDB and Sentence Transformers to retrieve information from zoning ordinances and comprehensive planning documents.
-- Integrated Bright Data SERP scraping for external business verification and web intelligence.
-- Implemented geospatial visualizations, walkability analysis, isochrone polygons, and neighbourhood-level planning simulations.
-- Developed an MCP-based tool server using FastMCP to expose city intelligence capabilities to AI workflows.
-
-**Tech:** Python, LangGraph, Google/Groq/OpenAI/Anthropic LLM APIs, Streamlit, Folium, Streamlit-Folium, ArcGIS REST API, Bright Data, ChromaDB, Sentence Transformers, FastMCP, Geospatial Analytics, RAG.
+**Tech:** Python, LangGraph, LangChain, Groq, OpenAI, Anthropic, ChromaDB, Sentence Transformers, FastMCP, ArcGIS REST API, Bright Data, SQLite, Streamlit, Folium.
 
 ---
 
-### 📊 5. BigMart Sales Prediction
+### 📁 More Projects
 
-🔗 [GitHub Repository](https://github.com/abhinandansamal/BigMart_Sales_Prediction)
-
-An end-to-end Machine Learning project focused on predicting retail sales using historical transactional and product information.
-
-**Key Highlights:**
-- Data preprocessing and exploratory data analysis.
-- Feature engineering and model development.
-- Regression and ensemble learning techniques.
-- Model evaluation and performance comparison.
-
-**Tech:** Python, Pandas, NumPy, Scikit-learn, SQL, Machine Learning.
+| Project | What it shows |
+|---|---|
+| [Enterprise RAG Knowledge System](https://github.com/abhinandansamal/Enterprise_RAG_Knowledge_System) | Document Q&A: AWS S3 ingestion, LangChain chunking, ChromaDB, conversational retrieval behind a Flask API |
+| [Credit Card Payment Routing](https://github.com/abhinandansamal/Credit_Card_Routing_For_Online_Purchase) | Cost-aware routing over 50,000+ transactions (LightGBM, SMOTE): average fee per attempt cut from €1.41 to €0.61 |
+| [Manufacturing Defect-Rate Prediction](https://github.com/abhinandansamal/Data_Driven_Optimization_of_Smartphone_Plastic_Surface_Manufacturing) | Random Forest (R² = 0.71) served as a Dockerised Flask API with a Streamlit what-if dashboard |
+| [Focused Digital Marketing in Banking](https://github.com/abhinandansamal/Focused_Digital_Marketing_in_Banking_Sector) | Loan-propensity classifier on imbalanced data: recall 0.88, precision 0.98, AUC 0.94 on held-out customers |
 
 ---
 
 ## 💼 Professional Experience
 
-### IBM – Cloud Data Engineer
-**India**
+### IBM – Cloud Data Engineer · Jul 2022 – Jun 2023 · Hyderabad, India
+- Developed 50+ ksqlDB objects on Confluent Cloud, streaming ~2M events/day into analytics-ready topics.
+- Built a custom Kafka record deserialiser for nested JSON/Avro events, cutting error-processing time by 30%.
+- Automated infrastructure with Terraform and Azure DevOps CI/CD, cutting provisioning from ~2 days to under 30 minutes.
 
-- Worked on cloud-based data engineering solutions and distributed data processing.
-- Developed and maintained real-time data pipelines using Apache Kafka and related streaming technologies.
-- Worked with KSQL, KStream, Confluent Cloud, PySpark, Terraform, and Azure DevOps.
-- Contributed to improving Kafka deserialization error processing, reducing processing time by approximately 30%.
+### Tata Consultancy Services (TCS) · Feb 2017 – Jun 2022 · India
+**Machine Learning Engineer** (Jun 2020 – Jun 2022)
+- Owned churn models (Logistic Regression, Random Forest, LightGBM) for a retail bank at >90% recall; automated retraining cut maintenance from ~3 days/month to under 4 hours.
+- Operationalised models on AWS EMR and Kubernetes with drift monitoring.
+- Engineered a hybrid recommender over 13M+ customer records: +15% cross-selling, +9% up-selling in production.
 
-### Tata Consultancy Services (TCS) – Data & Analytics Engineering
-**India**
+**Big Data Engineer** (Apr 2018 – May 2020)
+- Built batch and real-time ETL pipelines (PySpark, Kafka, Hadoop) processing ~1.5 TB/day for financial-services clients.
+- Led a PySpark proof of concept that cut the nightly batch from ~6 hours to under 2 (3x throughput), adopted platform-wide.
 
-- Worked across Data Engineering, Data Science, Data Analytics, and Business Intelligence initiatives.
-- Developed data processing and analytics solutions using Python, SQL, and distributed data technologies.
-- Contributed to Machine Learning initiatives, including predictive modelling and recommendation systems.
-- Worked with cloud, data integration, and analytics technologies.
-
-**Overall Industry Experience:** 6+ years across IT, Data Engineering, Data Science, and Analytics.
+**Data Analyst** (Feb 2017 – Mar 2018)
+- Automated operational reporting with UNIX shell and PL/SQL, cutting manual effort from ~12 to under 3 hours/week.
 
 ---
 
-## 🎓 Education & Research
+## 🛠️ Technical Skills
 
-**M.Sc. Data Science**  
-IU International University of Applied Sciences, Germany  
-2023 – 2025
+| Domain | Technologies |
+|---|---|
+| **LLMs & Fine-Tuning** | PyTorch, Hugging Face Transformers, PEFT (LoRA, QLoRA), NLLB-200, Optuna, OpenAI / Gemini / Claude APIs, NVIDIA Nemotron |
+| **Agentic AI & RAG** | LangGraph, LangChain, Google ADK, CrewAI, MCP, A2A, tool calling, RAG, ChromaDB, Pinecone, pgvector, embeddings |
+| **LLMOps & Evaluation** | RAGAS, OpenTelemetry, BLEU / chrF++ / COMET, statistical significance testing, guardrails, human-in-the-loop |
+| **Machine Learning** | scikit-learn, Random Forest, LightGBM, XGBoost, recommender systems, imbalanced learning (SMOTE), drift monitoring |
+| **Data Engineering** | Azure Databricks (Unity Catalog, Delta), PySpark, Apache Kafka, Confluent Cloud (ksqlDB), Hadoop (HDFS, Hive, HBase) |
+| **Databases** | PostgreSQL, MySQL, SQLite, Amazon Redshift |
+| **Cloud & MLOps** | Azure, AWS (EMR), GCP (Vertex AI, Cloud Run), Docker, Kubernetes, Terraform, GitHub Actions, Azure DevOps, MLflow |
+| **Backend & Tooling** | Python, SQL, FastAPI, Flask, SQLAlchemy, pytest, Ruff, mypy, Git, Claude Code |
 
-**Master's Thesis:**  
-*Enhancing Contextual Understanding in Low-Resource Languages Using Multilingual Transformers.*
+---
 
-Research focus:
-- Low-resource Neural Machine Translation.
-- Multilingual Transformer architectures.
-- Parameter-Efficient Fine-Tuning (PEFT).
-- LoRA vs. Full Fine-Tuning.
-- Bayesian Hyperparameter Optimization.
-- Machine Translation Evaluation.
+## 🎓 Education
 
-**Research Interests:**
-- Agentic AI and Multi-Agent Systems.
-- Low-Resource Language Technologies.
-- Large Language Model Adaptation.
-- Explainable and Reliable AI.
-- Enterprise AI Applications.
+**M.Sc. Data Science**, grade 1.9 (German scale, 1.0 = best)
+IU International University of Applied Sciences, Berlin · Jul 2023 – Nov 2025
+Thesis: *Enhancing Contextual Understanding in Low-Resource Languages Using Multilingual Transformers*
+
+**B.Tech. Mechanical Engineering**
+Biju Patnaik University of Technology, India · 2012 – 2016
 
 ---
 
 ## 🏆 Hackathons & Credentials
 
-**Open Agent Hackathon 2026 – GenAI.Works**
-
-Participated in the international hackathon and developed Supplier Risk Investigator, an explainable multi-agent AI application.
-
-**Zetaris × SpaceXSI AI Data Harness Solution Developer**
-
-Verified credential awarded by Zetaris following participation in Open Agent Hackathon 2026.
-
-- [Verify GenAI.Works Hackathon Certificate](https://hackathon.genai.works/verify/CERT-2026-ZFNQM)
-- [Verify Zetaris Credential](https://www.zetaris.com/credentials/ztr-dhsd-3wy9b9)
+- **Open Agent Hackathon 2026 (GenAI.Works):** built Supplier Risk Investigator. [Verify certificate](https://hackathon.genai.works/verify/CERT-2026-ZFNQM)
+- **Zetaris × SpaceXSI AI Data Harness Solution Developer:** verified credential. [Verify credential](https://www.zetaris.com/credentials/ztr-dhsd-3wy9b9)
 
 ---
-
 
 ## 📊 GitHub Statistics
 
@@ -233,17 +188,13 @@ Verified credential awarded by Zetaris following participation in Open Agent Hac
 
 ---
 
-## 📫 Let's Connect!
+## 📫 Let's Connect
 
-I'm always interested in connecting with AI Engineers, Data Engineers, researchers, and technology professionals working on innovative AI solutions.
-
-- 💼 **LinkedIn:** [Abhinandan Samal](https://www.linkedin.com/in/abhinandan-samal/)
-- 💻 **GitHub:** [abhinandansamal](https://github.com/abhinandansamal)
+- 💼 **LinkedIn:** [abhinandan-samal](https://www.linkedin.com/in/abhinandan-samal/)
+- 📊 **Portfolio:** [abhinandansamal](https://abhinandansamal.github.io/)
 - 🤗 **Hugging Face:** [abhinandansamal](https://huggingface.co/abhinandansamal)
-- 📊 **Kaggle:** [samalabhinandan](https://www.kaggle.com/samalabhinandan)
 - 📧 **Email:** [abhinandan198@gmail.com](mailto:abhinandan198@gmail.com)
 
 ---
 
-⭐ *Building intelligent systems at the intersection of Data Engineering, Machine Learning, and Agentic AI.*
-
+⭐ *Building reliable AI systems at the intersection of data engineering, machine learning and agentic AI.*
