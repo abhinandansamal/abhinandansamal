@@ -1,13 +1,21 @@
 # Hi there, I'm Abhinandan Samal 👋
 
-### AI Engineer | LLMs, RAG & Agentic AI | Data & ML Engineering
-📍 Berlin, Germany · Open to AI Engineer, ML Engineer and GenAI Engineer roles in Germany · Available immediately
+### AI Engineer | ML & MLOps Engineering | Data Engineering for AI
+📍 Berlin, Germany · Open to AI / GenAI Engineer, ML / MLOps Engineer and Data Engineer (AI/ML) roles in Germany · Available immediately
 
 I am an **AI Engineer with 6 years of data and ML engineering experience at IBM and Tata Consultancy Services (TCS)**: streaming pipelines, production ML on AWS and Kubernetes, and banking and financial-services clients.
 
 I hold an **M.Sc. in Data Science from IU International University of Applied Sciences, Berlin (grade 1.9)**. My thesis on low-resource machine translation became **two accepted peer-reviewed papers** (Springer, IEEE).
 
 I build AI systems that are reliable enough for real users: multi-agent workflows with LangGraph and MCP, RAG with evaluation, parameter-efficient fine-tuning, and the data platforms, tests and observability around them.
+
+## 🧭 What I Bring to Your Team
+
+| Role | Where the evidence is |
+|---|---|
+| **AI / GenAI Engineer** | Supplier Risk Investigator, Multi-Agent Supply Chain, Montgomery City Planner; LLM fine-tuning research with 2 accepted papers |
+| **ML / MLOps Engineer** | 2 years of production ML at TCS: churn and recommender models on AWS EMR and Kubernetes, drift monitoring, automated retraining (maintenance from ~3 days/month to under 4 hours); Terraform and CI/CD at IBM |
+| **Data Engineer (AI/ML)** | ~2M events/day on Kafka and ksqlDB at IBM; PySpark pipelines at ~1.5 TB/day at TCS; Recall Radar's Azure Databricks medallion platform |
 
 ---
 
